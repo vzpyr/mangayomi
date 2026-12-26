@@ -16,5 +16,23 @@
     "appMinVerReq": "",
     "pkgPath": "js/anime/de/animetoast.js",
     "id": 1938475620
+  },
+  {
+    "name": "Movie2k",
+    "lang": "de",
+    "baseUrl": "https://movie2k.cx",
+    "apiUrl": "",
+    "iconUrl": "https://www.google.com/s2/favicons?sz=256&domain=https://movie2k.cx",
+    "typeSource": "single",
+    "itemType": 1,
+    "isNsfw": false,
+    "hasCloudflare": false,
+    "sourceCodeUrl": "https://raw.githubusercontent.com/vzpyr/mangayomi/main/js/anime/de/movie2k.js",
+    "version": "0.1.0",
+    "isManga": false,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "",
+    "pkgPath": "js/anime/de/movie2k.js",
+    "id": 5829473106
   }
 ]
