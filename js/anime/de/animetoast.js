@@ -12,7 +12,7 @@ const mangayomiSources = [
       "https://www.animetoast.cc/wp-content/uploads/2018/03/toastfavi-300x300.png",
     isManga: false,
     isNsfw: false,
-    version: "0.1.0",
+    version: "0.1.1",
     appMinVerReq: "",
     dateFormat: "",
     dateFormatLocale: "",
@@ -371,10 +371,12 @@ class DefaultExtension extends MProvider {
     const cover = doc.selectFirst('meta[property="og:image"]');
     const tabs = this.parseTabs(doc);
     const groups = this.groupLinks(doc, tabs);
-    let chapters = groups.map((group) => ({
-      name: group.label,
-      url: group.links[0].url,
-    }));
+    let chapters = groups
+      .map((group) => ({
+        name: group.label,
+        url: group.links[0].url,
+      }))
+      .reverse();
     if (!chapters.length) {
       const config = this.parsePlayerConfig(doc);
       if (config) {
@@ -398,7 +400,7 @@ class DefaultExtension extends MProvider {
         });
         const sorted = Object.keys(numbers)
           .map((value) => parseInt(value, 10))
-          .sort((a, b) => a - b);
+          .sort((a, b) => b - a);
         chapters = sorted.map((number) => ({
           name: "Ep. " + number,
           url: link + (link.indexOf("?") === -1 ? "?" : "&") + "ep=" + number,

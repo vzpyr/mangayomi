@@ -12,7 +12,7 @@ const mangayomiSources = [
       "https://www.google.com/s2/favicons?sz=256&domain=https://www.baka-tsuki.org",
     isManga: false,
     isNsfw: false,
-    version: "0.1.0",
+    version: "0.1.1",
     appMinVerReq: "",
     dateFormat: "",
     dateFormatLocale: "",
@@ -244,6 +244,7 @@ class DefaultExtension extends MProvider {
       }
     }
     if (chapters.length === 0) chapters.push({ name: "Full Story", url: path });
+    chapters.reverse();
     return {
       name: name,
       imageUrl: imageUrl,
